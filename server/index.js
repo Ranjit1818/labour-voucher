@@ -42,7 +42,11 @@ function requireSupabase(req, res, next) {
   next();
 }
 
-// ── Health check ─────────────────────────────────────────────────
+// ── Root & Health check ──────────────────────────────────────────
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'Vidwat Associates Payment Voucher API' });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
