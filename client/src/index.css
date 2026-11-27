@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1C1C1A;
+  --color-paper: #FAF9F6;
+  --color-card: #FFFFFF;
+  --color-hairline: #D8D4C8;
+  --color-accent: #8B2E1F;
+  --color-muted: #5B6B5D;
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-data: "JetBrains Mono", monospace;
+  --radius-sm: 2px;
+  --animate-shine: shine 0.75s ease-in-out;
+}
+
+@keyframes shine {
+  100% { transform: skewX(-12deg) translateX(200%); }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
